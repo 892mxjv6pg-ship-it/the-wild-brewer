@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Wild Brewer Kombucha</title>
+    <!-- Google Fonts for a refined aesthetic -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Tailwind CSS via CDN -->
+    <!-- Additional Google font for a handwritten accent on the logo -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        /* Custom palette for a warm, artisanal feel */
+        --clr-bg: #fdf7f2;
+        --clr-card: #fffaf8;
+        --clr-primary: #6b4531;
+        --clr-secondary: #d96b40;
+        --clr-accent: #f3cd79;
+      }
+      body {
+        font-family: 'Montserrat', sans-serif;
+        background-color: var(--clr-bg);
+      }
+      h1, h2, h3 {
+        font-family: 'Playfair Display', serif;
+      }
+      /* Bottle shape used in product cards */
+      .bottle-shape {
+        width: 32px;
+        height: 120px;
+        border-radius: 10px 10px 6px 6px;
+      }
+      /* Navigation bar styling */
+      .navbar {
+        background-color: var(--clr-bg);
+        border-bottom: 1px solid #e9e2db;
+      }
+      .navlink {
+        color: var(--clr-primary);
+        padding: 0.5rem 0.75rem;
+        border-radius: 9999px;
+      }
+      .navlink:hover {
+        background-color: var(--clr-card);
+      }
+      .navlink-active {
+        background-color: var(--clr-card);
+      }
+    </style>
+  </head>
+  <!-- Main page for customers. The data-page attribute is used by the script
+       to determine which functions to run. -->
+  <body data-page="index" class="min-h-screen flex flex-col">
+    <!-- Navigation bar -->
+    <header class="navbar w-full">
+      <nav class="container mx-auto flex justify-between items-center py-4 px-4">
+        <div class="flex items-center gap-3">
+          <!-- Decorative leaf icon -->
+          <i class="fas fa-leaf text-2xl" style="color: var(--clr-secondary);"></i>
+          <!-- Handwritten brand acronym for a personal touch -->
+          <div class="text-3xl" style="font-family: 'Great Vibes', cursive; color: var(--clr-primary);">
+            TWB
+          </div>
+          <span class="hidden sm:inline text-lg font-semibold" style="color: var(--clr-primary); font-family: 'Playfair Display', serif;">The Wild Brewer</span>
+        </div>
+        <ul class="flex items-center space-x-4 text-sm sm:text-base font-medium">
+          <li id="navShop" class="navlink cursor-pointer navlink-active flex items-center gap-1">
+            <i class="fas fa-store"></i>
+            <span>Shop</span>
+          </li>
+          <li id="navCart" class="navlink cursor-pointer relative flex items-center gap-1">
+            <i class="fas fa-shopping-bag"></i>
+            <span>Cart</span>
+            <span id="cartCount" class="absolute -top-1 -right-3 text-xs bg-amber-600 text-white rounded-full px-1"></span>
+          </li>
+          <li id="navOwner" class="navlink cursor-pointer flex items-center gap-1">
+            <i class="fas fa-user-lock"></i>
+            <span>Owner</span>
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <!-- Hero section -->
+    <section class="text-center py-10 px-4 bg-transparent">
+      <h1 class="text-4xl sm:text-5xl md:text-6xl" style="color: var(--clr-primary); font-family: 'Playfair Display', serif;">
+        Small‑Batch Kombucha
+      </h1>
+      <p class="mt-3 text-xl text-gray-700 italic" style="font-family: 'Great Vibes', cursive;">
+        Brewed with love in East&nbsp;Java
+      </p>
+      <p class="mt-1 text-gray-600 text-sm">
+        750&nbsp;ml bottles of probiotic goodness
+      </p>
+    </section>
+    <main class="flex-1 container mx-auto px-4 md:px-6">
+      <!-- Shop Section -->
+      <section id="shopSection" class="mb-10">
+        <div
+          id="productsContainer"
+          class="grid gap-8 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-2"
+        ></div>
+      </section>
+      <!-- Cart Section (hidden by default) -->
+      <section id="cartSection" class="hidden">
+        <div class="bg-white shadow-md rounded-xl p-6 max-w-2xl mx-auto border border-gray-200">
+          <h3 class="text-2xl font-semibold mb-4" style="color: var(--clr-primary);">
+            Your Cart
+          </h3>
+          <div id="cartContainer"></div>
+        </div>
+      </section>
+    </main>
+    <footer class="text-center py-6 mt-10 text-gray-500 text-sm">
+      <p>
+        &copy; <span id="year"></span> The Wild Brewer &mdash; Sidoarjo,
+        Indonesia
+      </p>
+      <p class="mt-1">
+        Crafted with passion and probiotics.
+      </p>
+    </footer>
+    <!-- Script for year update and core logic -->
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+    <script src="script.js"></script>
+  </body>
+</html>
