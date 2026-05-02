@@ -434,7 +434,7 @@ function checkPin() {
   const entered = pinInput.value.trim();
   // Hard-coded demo PIN; in a real application this should be securely
   // handled on the server side
-  if (entered === "1234") {
+  if (entered === "200411") {
     document.getElementById("adminLogin").style.display = "none";
     document.getElementById("adminPanel").style.display = "block";
     renderAdminPanel();
